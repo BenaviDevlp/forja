@@ -1,0 +1,16 @@
+{
+  "name": "FORJA · Entrena y compite con tus amigos",
+  "short_name": "FORJA",
+  "description": "Rutinas para todas las partes del cuerpo, rangos, rachas, logros y ranking entre amigos. Funciona sin internet y guarda los datos en tu dispositivo.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "lang": "es",
+  "categories": ["health", "fitness", "sports"],
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="FORJA - Entrenamiento, rutinas y competencia entre amigos. Funciona sin internet y guarda todo en tu dispositivo.">
+<title>FORJA · Entrena, sube de rango, compite</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="dark">
+
+<!-- ====== PANTALLA DE CARGA ====== -->
+<div id="splash" class="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 64 64" width="86" height="86" aria-hidden="true">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffcc00"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#sg)" d="M32 3c4 9-2 13-2 19 0 4 3 6 6 6 5 0 8-4 8-9 7 6 11 14 11 22 0 12-10 20-23 20S9 53 9 41c0-11 8-18 14-24 5-5 8-9 9-14z"/>
+      <path fill="#0d1117" opacity=".85" d="M32 30c2 5-1 7-1 10 0 2 2 4 4 4 3 0 5-2 5-5 3 3 5 7 5 11 0 6-5 10-12 10s-12-4-12-10c0-6 4-9 7-13 2-3 4-5 4-7z"/>
+    </svg>
+  </div>
+  <div class="splash-name">FORJA</div>
+  <div class="splash-sub">Cargando tu progreso…</div>
+</div>
+
+<!-- ====== ONBOARDING / ANÁLISIS INICIAL ====== -->
+<section id="view-onboarding" class="screen" hidden></section>
+
+<!-- ====== APP ====== -->
+<div id="app" class="app" hidden>
+
+  <header class="topbar">
+    <button class="topbar-profile" id="btnProfileSwitch" title="Cambiar de perfil">
+      <span class="avatar" id="tbAvatar">🔥</span>
+      <span class="topbar-meta">
+        <strong id="tbName">Atleta</strong>
+        <small id="tbRank">Hierro IV</small>
+      </span>
+    </button>
+
+    <div class="topbar-stats">
+      <div class="chip chip-streak" title="Racha de días consecutivos">
+        <span class="chip-ico">🔥</span><span id="tbStreak">0</span>
+      </div>
+      <div class="chip chip-crown" title="Coronas conseguidas">
+        <span class="chip-ico">👑</span><span id="tbCrowns">0</span>
+      </div>
+      <div class="chip chip-pts" title="Puntos de liga">
+        <span class="chip-ico">⚡</span><span id="tbPoints">0</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnTheme" title="Cambiar tema">🌙</button>
+      <button class="icon-btn" id="btnSound" title="Sonido">🔔</button>
+    </div>
+  </header>
+
+  <div class="level-strip">
+    <div class="level-strip-label"><span id="lvlLabel">Nivel 1</span></div>
+    <div class="bar"><div class="bar-fill" id="lvlFill" style="width:0%"></div></div>
+    <div class="level-strip-xp"><span id="lvlXp">0 / 100 XP</span></div>
+  </div>
+
+  <main id="main" class="main">
+    <section id="view-home"     class="view" hidden></section>
+    <section id="view-explore"  class="view" hidden></section>
+    <section id="view-stats"    class="view" hidden></section>
+    <section id="view-ranking"  class="view" hidden></section>
+    <section id="view-achievements" class="view" hidden></section>
+    <section id="view-profile"  class="view" hidden></section>
+    <section id="view-exercise" class="view" hidden></section>
+    <section id="view-routine"  class="view" hidden></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-active" data-nav="home">
+      <span class="tab-ico">🏠</span><span class="tab-txt">Inicio</span>
+    </button>
+    <button class="tab" data-nav="explore">
+      <span class="tab-ico">💪</span><span class="tab-txt">Ejercicios</span>
+    </button>
+    <button class="tab tab-cta" data-nav="quick" title="Entrenar ahora">
+      <span class="tab-ico">▶</span>
+    </button>
+    <button class="tab" data-nav="stats">
+      <span class="tab-ico">📊</span><span class="tab-txt">Stats</span>
+    </button>
+    <button class="tab" data-nav="ranking">
+      <span class="tab-ico">🏆</span><span class="tab-txt">Ranking</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ====== REPRODUCTOR DE ENTRENAMIENTO (pantalla completa) ====== -->
+<section id="view-player" class="player" hidden></section>
+
+<!-- ====== CAPAS ====== -->
+<div id="modalRoot" class="modal-root" hidden></div>
+<div id="sheetRoot" class="sheet-root" hidden></div>
+<div id="toastRoot" class="toast-root"></div>
+<canvas id="fxCanvas" class="fx-canvas"></canvas>
+
+<!-- ====== SCRIPTS (clásicos, para que funcione abriendo el archivo directo) ====== -->
+<script src="js/core/utils.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/charts.js"></script>
+
+<script src="js/data/bodymap.js"></script>
+<script src="js/data/exercise-art.js"></script>
+<script src="js/data/exercises.js"></script>
+<script src="js/data/ex-upper.js"></script>
+<script src="js/data/ex-core.js"></script>
+<script src="js/data/ex-lower.js"></script>
+<script src="js/data/ex-cardio.js"></script>
+<script src="js/data/routines.js"></script>
+<script src="js/data/nutrition.js"></script>
+<script src="js/data/ranks.js"></script>
+<script src="js/data/achievements.js"></script>
+<script src="js/data/missions.js"></script>
+
+<script src="js/core/profile.js"></script>
+<script src="js/core/gamification.js"></script>
+<script src="js/ui/components.js"></script>
+
+<script src="js/views/onboarding.js"></script>
+<script src="js/views/home.js"></script>
+<script src="js/views/explore.js"></script>
+<script src="js/views/player.js"></script>
+<script src="js/views/stats.js"></script>
+<script src="js/views/ranking.js"></script>
+<script src="js/views/achievements.js"></script>
+<script src="js/views/profile.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
