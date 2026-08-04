@@ -250,7 +250,28 @@
       }, [isFav ? '⭐ En favoritos' : '☆ Favorito'])
     ]));
 
-    host.appendChild(el('div', { class: 'detail-hero', html: App.Art.art(ex.pattern, { focus: App.Art.focusOf(ex.group, ex.pattern) }) }));
+    var heroArt = el('div', {
+      class: 'detail-hero',
+      html: App.Art.art(ex.pattern, { focus: App.Art.focusOf(ex.group, ex.pattern), animate: true })
+    });
+    host.appendChild(heroArt);
+    if (App.Art.canAnimate()) {
+      host.appendChild(el('div', { class: 'row-between' }, [
+        el('small', { class: 'dim' }, ['La figura repite el movimiento a ritmo controlado.']),
+        el('div', { class: 'seg' }, [[1.6, 'Lento'], [1, 'Normal'], [0.6, 'Rápido']].map(function (o) {
+          return el('button', {
+            class: o[0] === 1 ? 'is-active' : '',
+            onclick: function (ev) {
+              U.$$('.seg button', ev.target.parentNode.parentNode).forEach(function (b) { b.classList.remove('is-active'); });
+              ev.target.classList.add('is-active');
+              heroArt.innerHTML = App.Art.art(ex.pattern, {
+                focus: App.Art.focusOf(ex.group, ex.pattern), animate: true, speed: 1 / o[0]
+              });
+            }
+          }, [o[1]]);
+        }))
+      ]));
+    }
 
     host.appendChild(el('div', {}, [
       el('h2', {}, [ex.name]),

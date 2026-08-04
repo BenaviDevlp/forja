@@ -140,6 +140,9 @@
       toggle('Voz en los ejercicios', set('voice') !== false, function (v) { set('voice', v); }),
       toggle('Vibración', set('vibration') !== false, function (v) { set('vibration', v); }),
       toggle('Iniciar el descanso automáticamente', set('restAutoStart') !== false, function (v) { set('restAutoStart', v); }),
+      toggle('Animar los muñecos (movimiento del ejercicio)', set('animArt') !== false, function (v) {
+        set('animArt', v); render(host);
+      }),
       el('div', { class: 'field mt-4' }, [
         el('label', {}, ['Cuenta atrás antes de cada serie']),
         el('div', { class: 'seg' }, [0, 3, 5, 10].map(function (n) {

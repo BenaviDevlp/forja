@@ -126,8 +126,11 @@
     var body = el('div', { class: 'pl-body' });
     host.appendChild(body);
 
-    /* arte + título */
-    body.appendChild(el('div', { class: 'pl-art', html: App.Art.art(ex.pattern, { focus: App.Art.focusOf(ex.group, ex.pattern) }) }));
+    /* arte + título (el muñeco hace el movimiento del ejercicio) */
+    body.appendChild(el('div', {
+      class: 'pl-art',
+      html: App.Art.art(ex.pattern, { focus: App.Art.focusOf(ex.group, ex.pattern), animate: true })
+    }));
     body.appendChild(el('div', { class: 'pl-title' }, [
       el('h2', {}, [ex.name]),
       el('div', { class: 's' }, [
@@ -324,7 +327,10 @@
     body.appendChild(el('div', { class: 'card flat mt-2' }, [
       el('div', { class: 'stat-l' }, ['Ahora toca']),
       el('div', { class: 'row gap-2 mt-2' }, [
-        el('div', { class: 'ex-art', html: App.Art.art(nextItem.ex.pattern, { focus: App.Art.focusOf(nextItem.ex.group, nextItem.ex.pattern) }) }),
+        el('div', {
+          class: 'ex-art',
+          html: App.Art.art(nextItem.ex.pattern, { focus: App.Art.focusOf(nextItem.ex.group, nextItem.ex.pattern), animate: true })
+        }),
         el('div', { class: 'grow' }, [
           el('b', {}, [nextItem.ex.name]),
           el('div', { class: 'hint' }, [
